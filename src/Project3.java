@@ -112,10 +112,14 @@ public class Project3 extends JFrame {
         gbc.gridx = 1;
         add(attractionsField, gbc);
 
-        // --- Row 7: Calculate Button ---
+        // --- Row 7: Calculate and Reset Buttons ---
         JButton calculateButton = new JButton("Calculate");
         gbc.gridx = 1; gbc.gridy = 7;
         add(calculateButton, gbc);
+
+        JButton resetButton = new JButton("Reset");  // ADD THIS
+        gbc.gridx = 2; gbc.gridy = 7;               // ADD THIS
+        add(resetButton, gbc);                        // ADD THIS
 
         // --- Row 8: Total Trip Cost (output, not editable) ---
         gbc.gridx = 0; gbc.gridy = 8;
@@ -127,10 +131,16 @@ public class Project3 extends JFrame {
         gbc.gridx = 1;
         add(totalCostField, gbc);
 
-        // --- Button Action ---
+        // --- Calculate Button Action ---
         calculateButton.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
                 calculate();
+            }
+        });
+        // --- Reset Button Action ---
+        resetButton.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+                reset();
             }
         });
 
@@ -184,7 +194,24 @@ public class Project3 extends JFrame {
                     JOptionPane.ERROR_MESSAGE);
         }
     }
+    /**
+     * Clears all input and output fields and resets combo boxes to defaults.
+     */
+    private void reset() {
+        distanceField.setText("");
+        gasCostField.setText("");
+        gasMileageField.setText("");
+        daysField.setText("");
+        hotelField.setText("");
+        foodField.setText("");
+        attractionsField.setText("");
+        totalCostField.setText("");
 
+        // Reset combo boxes to first option
+        distanceUnits.setSelectedIndex(0);
+        gasCostUnits.setSelectedIndex(0);
+        gasMileageUnits.setSelectedIndex(0);
+    }
     /**
      * Main method — launches the application.
      */
